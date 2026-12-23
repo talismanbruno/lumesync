@@ -107,6 +107,31 @@ describe('screen audio is isolated before publication', () => {
     expect(stop).toHaveBeenCalled();
     expect(nativeTrack.stop).toHaveBeenCalled();
   });
+  it('shares a window with only its application sound on any playback device', async () => {
+    fixtures.desktop = true;
+    window.backspace = { startScreenAudio: vi.fn() } as unknown as BackspaceElectronAPI;
+    capture();
+    const nativeTrack = mediaTrack('audio', { channelCount: 2 });
+    fixtures.nativeTrack = nativeTrack;
+    fixtures.nativeStart.mockResolvedValue({ track: nativeTrack, applicationOnly: true, stop: vi.fn() });
+    fixtures.prepareOutput.mockResolvedValue({ allowed: false, safe: () => false, watch: () => () => {} });
+    expect(await startScreenShare(currentRoom)).toBe(true);
+    expect(fixtures.prepareOutput).not.toHaveBeenCalled();
+    expect(publishedAudio()).toHaveLength(1);
+    expect(fixtures.toast).not.toHaveBeenCalled();
+  });
+  it('drops whole-system native sound when the playback route is unsafe', async () => {
+    fixtures.desktop = true;
+    window.backspace = { startScreenAudio: vi.fn() } as unknown as BackspaceElectronAPI;
+    capture();
+    const nativeTrack = mediaTrack('audio'); const stop = vi.fn();
+    fixtures.nativeTrack = nativeTrack;
+    fixtures.nativeStart.mockResolvedValue({ track: nativeTrack, applicationOnly: false, stop });
+    fixtures.prepareOutput.mockResolvedValue({ allowed: false, safe: () => false, watch: () => () => {} });
+    expect(await startScreenShare(currentRoom)).toBe(true);
+    expect(stop).toHaveBeenCalled(); expect(publishedAudio()).toHaveLength(0);
+    expect(fixtures.toast).toHaveBeenCalled();
+  });
   it('keeps video without unsafe loopback when native activation fails', async () => {
     fixtures.desktop = true;
     window.backspace = { startScreenAudio: vi.fn() } as unknown as BackspaceElectronAPI;

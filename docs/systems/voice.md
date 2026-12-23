@@ -279,7 +279,8 @@ The "Share system audio" toggle in `ScreenSharePicker` adds an audio track to th
 | Platform | Mechanism | Notes |
 |----------|-----------|-------|
 | Browser (Chrome/Edge) | `getDisplayMedia({ audio: true })` | Tab/window/system audio per the user's pick |
-| Electron / Windows | Chromium native loopback | Works out of the box |
+| Electron / Windows, window | Native per-application capture | Only the shared app's process tree; see "Windows process-loopback" |
+| Electron / Windows, screen | Chromium native loopback | Falls back to native capture excluding Lume |
 | Electron / macOS 13+ | CoreAudio Tap (Catap) | Requires `NSAudioCaptureUsageDescription` (set by `electron-builder.yml#mac.extendInfo`) |
 | Electron / Linux | PulseAudio loopback | **Requires** the `PulseaudioLoopbackForScreenShare` Chromium feature flag — enabled at startup in `main.ts` for Linux. Works on PulseAudio and on PipeWire systems with the `pipewire-pulse` compat layer. PipeWire-only systems without pulse compat will fail. |
 
@@ -510,3 +511,25 @@ eliminate acoustic microphone echo from loudspeakers.
 
 Both updated desktop and updated web client are required. Older desktop clients
 without the bridge keep the existing verified-capture/video-only behavior.
+
+
+### Per-application capture (22/12/2026)
+
+Sharing a **window** on Windows captures only the process tree that owns it
+(INCLUDE_TARGET_PROCESS_TREE). Main does not return Chromium's device-wide
+loopback for windows. The bridge reports `scope: 'application' | 'system'`.
+With `application`, the output-route guard and chooser are skipped because Lume
+is outside the captured tree, so mixers and default outputs cannot leak voices.
+Sharing Lume's own window, or an ancestor of Lume such as Explorer, falls back to
+`system` (everything except Lume) with the guard retained. An app whose sound
+comes from a process outside its window's tree is shared without that sound;
+sharing the screen covers that case. The publication AudioContext uses a silent
+sink, so changing headphones does not affect it.
+
+### Parsec hosts
+
+A Parsec host streams the PC's audio mix to guests, so a guest in a Lume call
+hears their own voice through Parsec, not through Lume. Parsec leaves out one
+application (`echo_app_selection`, Discord by default). `ParsecEchoNotice` warns
+when a call starts in that state; `ParsecEchoSection` (Voice & Video settings)
+sets it to `lume.exe` on explicit click. Desktop-only; see desktop.md.

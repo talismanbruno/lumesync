@@ -326,17 +326,26 @@ export async function startScreenShare(room: Room): Promise<boolean> {
     // Chromium gates process exclusion on Windows 11. The native backend probes
     // the OS API directly and never falls back to device-wide loopback.
     if (wantAudio && !audioTrack && desktop && window.backspace?.startScreenAudio && !isolationWarningShown) {
-      outputGuard ??= await prepareScreenShareOutput(videoTrack, desktop, abort.signal);
-      if (outputGuard.allowed) {
-        try {
-          nativeAudio = await startNativeScreenAudio(abort.signal);
-          if (nativeAudio) { audioTrack = nativeAudio.track; stream.addTrack(audioTrack); }
-        } catch (error) {
-          if (abort.signal.aborted) throw error;
-          console.warn('[ScreenShare] Native audio unavailable:', error);
-          unsafeAudio = true;
+      try {
+        nativeAudio = await startNativeScreenAudio(abort.signal);
+      } catch (error) {
+        if (abort.signal.aborted) throw error;
+        console.warn('[ScreenShare] Native audio unavailable:', error);
+        unsafeAudio = true;
+      }
+      if (nativeAudio?.applicationOnly) {
+        // Lume is not in the captured process tree: any output device is safe.
+        outputGuard = undefined;
+      } else if (nativeAudio) {
+        outputGuard ??= await prepareScreenShareOutput(videoTrack, desktop, abort.signal);
+        if (!outputGuard.allowed) {
+          nativeAudio.stop();
+          nativeAudio = null;
+          if (outputGuard.silent) isolationWarningShown = true;
+          else unsafeAudio = true;
         }
-      } else if (outputGuard.silent) isolationWarningShown = true;
+      }
+      if (nativeAudio) { audioTrack = nativeAudio.track; stream.addTrack(audioTrack); }
     }
     if (!current() || videoTrack.readyState !== 'live') { nativeAudio?.stop(); stream.getTracks().forEach(track => track.stop()); return false; }
 

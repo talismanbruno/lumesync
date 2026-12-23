@@ -198,7 +198,7 @@ export function ScreenSharePicker() {
                 onChange={(e) => setScreenShareConfig({ shareAudio: e.target.checked })}
                 className="w-3.5 h-3.5 rounded accent-accent-primary cursor-pointer"
               />
-              <span className="text-[12px] text-txt-secondary">{uiText("Share system audio")}</span>
+              <span className="text-[12px] text-txt-secondary">{uiText(activeTab === 'windows' && getElectronAPI()?.platform === 'win32' ? "Share only this app's audio" : "Share system audio")}</span>
             </label>
           </div>
           <div className="glass-bubble rounded-full px-3 py-2 flex items-center gap-3">

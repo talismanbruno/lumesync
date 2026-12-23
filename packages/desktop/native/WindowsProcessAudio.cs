@@ -1,6 +1,9 @@
 // Lume process-loopback capture. No microphone, device-wide fallback, or recordings.
+// Args: <lumePid> [windowHandle]. With a window, only the application that owns it
+// is captured (what Discord does); otherwise everything except Lume is captured.
 // stdout: little-endian length-prefixed stereo float32 PCM at 48 kHz.
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -74,6 +77,69 @@ public static class WindowsProcessAudio
     [DllImport("Mmdevapi.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
     private static extern int ActivateAudioInterfaceAsync(string path, ref Guid iid, ref PropVariant parameters,
         [MarshalAs(UnmanagedType.Interface)] ICompletion completion, out IActivationOperation operation);
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct ProcessEntry
+    {
+        public uint Size, Usage, ProcessId;
+        public IntPtr HeapId;
+        public uint ModuleId, Threads, ParentId;
+        public int Priority;
+        public uint Flags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 260)] public string File;
+    }
+    private delegate bool WindowCallback(IntPtr window, IntPtr parameter);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+    [DllImport("user32.dll")] private static extern bool EnumChildWindows(IntPtr window, WindowCallback callback, IntPtr parameter);
+    [DllImport("kernel32.dll", SetLastError = true)] private static extern IntPtr CreateToolhelp32Snapshot(uint flags, uint processId);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] private static extern bool Process32FirstW(IntPtr snapshot, ref ProcessEntry entry);
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] private static extern bool Process32NextW(IntPtr snapshot, ref ProcessEntry entry);
+    [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
+
+    /// Returns the process owning the window, or 0 when its tree cannot be captured
+    /// without also capturing Lume (Lume's own window, or an ancestor such as Explorer).
+    private static uint ResolveApplication(IntPtr window, uint lume)
+    {
+        uint owner;
+        if (GetWindowThreadProcessId(window, out owner) == 0 || owner == 0) return 0;
+        var parents = new Dictionary<uint, uint>();
+        var names = new Dictionary<uint, string>();
+        IntPtr snapshot = CreateToolhelp32Snapshot(2, 0);
+        if (snapshot == new IntPtr(-1)) return 0;
+        try
+        {
+            var entry = new ProcessEntry { Size = (uint)Marshal.SizeOf(typeof(ProcessEntry)) };
+            for (bool more = Process32FirstW(snapshot, ref entry); more; more = Process32NextW(snapshot, ref entry))
+            {
+                parents[entry.ProcessId] = entry.ParentId;
+                names[entry.ProcessId] = entry.File;
+            }
+        }
+        finally { CloseHandle(snapshot); }
+        string name;
+        // Store apps are framed by a shared host; the real application owns a child window.
+        if (names.TryGetValue(owner, out name) && string.Equals(name, "ApplicationFrameHost.exe", StringComparison.OrdinalIgnoreCase))
+        {
+            uint host = owner, hosted = 0;
+            EnumChildWindows(window, (child, unused) =>
+            {
+                uint id;
+                GetWindowThreadProcessId(child, out id);
+                if (id != 0 && id != host) { hosted = id; return false; }
+                return true;
+            }, IntPtr.Zero);
+            if (hosted == 0) return 0;
+            owner = hosted;
+        }
+        uint current = lume;
+        for (int depth = 0; depth < 64 && current != 0; depth++)
+        {
+            if (current == owner) return 0;
+            uint parent;
+            if (!parents.TryGetValue(current, out parent) || parent == current) break;
+            current = parent;
+        }
+        return owner;
+    }
     private static void Check(int hr) { if (hr < 0) Marshal.ThrowExceptionForHR(hr); }
     private static volatile bool stopping;
     private static string stage = "activation";
@@ -82,14 +148,18 @@ public static class WindowsProcessAudio
     private static int Main(string[] args)
     {
         uint excluded;
-        if (IntPtr.Size != 8 || args.Length != 1 || !uint.TryParse(args[0], out excluded) || excluded == 0) return 2;
+        ulong window = 0;
+        if (IntPtr.Size != 8 || args.Length < 1 || args.Length > 2 || !uint.TryParse(args[0], out excluded) || excluded == 0
+            || (args.Length == 2 && !ulong.TryParse(args[1], out window))) return 2;
+        uint application = window == 0 ? 0 : ResolveApplication(new IntPtr(unchecked((long)window)), excluded);
         IAudioClient client = null;
         IAudioCaptureClient capture = null;
         IntPtr parameters = Marshal.AllocHGlobal(12);
-        // AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK, TargetProcessId, EXCLUDE_TARGET_PROCESS_TREE.
+        // AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK, TargetProcessId, then
+        // INCLUDE_TARGET_PROCESS_TREE (0) or EXCLUDE_TARGET_PROCESS_TREE (1).
         Marshal.WriteInt32(parameters, 0, 1);
-        Marshal.WriteInt32(parameters, 4, unchecked((int)excluded));
-        Marshal.WriteInt32(parameters, 8, 1);
+        Marshal.WriteInt32(parameters, 4, unchecked((int)(application != 0 ? application : excluded)));
+        Marshal.WriteInt32(parameters, 8, application != 0 ? 0 : 1);
         var completion = new Completion();
         IActivationOperation operation = null;
         try
@@ -118,7 +188,7 @@ public static class WindowsProcessAudio
                 Check(client.SetEventHandle(signal.SafeWaitHandle.DangerousGetHandle()));
                 stage = "start";
                 Check(client.Start());
-                Console.Error.WriteLine("READY 48000 2");
+                Console.Error.WriteLine("READY 48000 2 " + (application != 0 ? "application" : "system"));
                 while (!stopping && !parent.HasExited)
                 {
                     signal.WaitOne(100);

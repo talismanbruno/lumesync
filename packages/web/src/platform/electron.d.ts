@@ -75,8 +75,13 @@ interface BackspaceElectronAPI {
   setConnectedOrigins: (origins: string[]) => void;
   onOpenInternalRoute: (callback: (path: string) => void) => (() => void);
 
+  // Parsec host echo (Windows)
+  getParsecEchoStatus?: () => Promise<{ installed: boolean; running: boolean; excludesLume: boolean }>;
+  excludeLumeFromParsec?: () => Promise<'ok' | 'running' | 'unavailable'>;
+
   // Screen share picker coordination
-  startScreenAudio?: () => Promise<{ id: string; sampleRate: number; channels: number }>;
+  /** `scope` is absent on desktop versions that only capture the whole system. */
+  startScreenAudio?: () => Promise<{ id: string; sampleRate: number; channels: number; scope?: 'application' | 'system' }>;
   stopScreenAudio?: (id: string) => void;
   onScreenAudioData?: (callback: (data: { id: string; pcm: Uint8Array }) => void) => (() => void);
   onScreenAudioEnded?: (callback: (data: { id: string }) => void) => (() => void);

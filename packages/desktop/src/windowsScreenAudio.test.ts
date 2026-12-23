@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ScreenAudioPackets } from './windowsScreenAudio';
+import { ScreenAudioPackets, windowHandleFromSource } from './windowsScreenAudio';
 
 function packet(values: number[]) {
   const data = Buffer.alloc(4 + values.length * 4);
@@ -7,6 +7,10 @@ function packet(values: number[]) {
   values.forEach((value, i) => data.writeFloatLE(value, 4 + i * 4));
   return data;
 }
+describe('shared source ownership', () => {
+  it.each([['window:1312540:0', '1312540'], ['screen:0:0', null], ['window:0:0', null], ['window:abc:0', null], ['window:1 --x:0', null]])(
+    'resolves %s to %s', (source, handle) => expect(windowHandleFromSource(source)).toBe(handle));
+});
 describe('native screen audio transport', () => {
   it('reassembles partial headers and PCM without leaking adjacent buffer contents', () => {
     const decoder = new ScreenAudioPackets();

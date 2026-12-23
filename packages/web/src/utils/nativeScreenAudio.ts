@@ -1,13 +1,20 @@
 const isolatedTracks = new WeakSet<MediaStreamTrack>();
 export const isNativeScreenAudioTrack = (track: MediaStreamTrack): boolean => isolatedTracks.has(track);
-export interface NativeScreenAudio { track: MediaStreamTrack; stop: () => void; }
+export interface NativeScreenAudio {
+  track: MediaStreamTrack;
+  /** Only the shared window's application is captured, so no playback route can leak call voices. */
+  applicationOnly: boolean;
+  stop: () => void;
+}
+/** Publication-only graph: a silent sink keeps it independent of headphones being unplugged or switched. */
+const SILENT_CONTEXT = { sampleRate: 48000, latencyHint: 'interactive', sinkId: { type: 'none' } } as AudioContextOptions;
 
 /** A fixed native backend excludes the whole Lume process tree, including Web Audio playback. */
 export async function startNativeScreenAudio(signal: AbortSignal): Promise<NativeScreenAudio | null> {
   const api = window.backspace;
   if (api?.platform !== 'win32' || !api.startScreenAudio || !api.stopScreenAudio || !api.onScreenAudioData || !api.onScreenAudioEnded) return null;
   if (signal.aborted) throw new DOMException('Capture cancelled', 'AbortError');
-  const context = new AudioContext({ sampleRate: 48000, latencyHint: 'interactive' });
+  const context = new AudioContext(SILENT_CONTEXT);
   let id: string | undefined;
   let track: MediaStreamTrack | undefined;
   let node: AudioWorkletNode | undefined;
@@ -56,7 +63,7 @@ export async function startNativeScreenAudio(signal: AbortSignal): Promise<Nativ
     await context.resume();
     if (stopped || signal.aborted) throw new DOMException('Capture cancelled', 'AbortError');
     isolatedTracks.add(track);
-    return { track, stop };
+    return { track, applicationOnly: capture.scope === 'application', stop };
   } catch (error) {
     stop();
     throw error;

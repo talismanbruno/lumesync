@@ -6370,7 +6370,24 @@ export const messages = {
     "A mudança vale para o som do Lume. Os outros aplicativos continuam usando a saída atual."
   ],
   "Usar esta saída e compartilhar": ["Use this output and share", "Usar esta saída e compartilhar"],
-  "Compartilhar sem áudio do sistema": ["Share without system audio", "Compartilhar sem áudio do sistema"]
+  "Compartilhar sem áudio do sistema": ["Share without system audio", "Compartilhar sem áudio do sistema"],
+  "Share only this app's audio": ["Share only this app's audio", "Compartilhar só o áudio deste app"],
+  "Parsec guests hear themselves": ["Parsec guests hear themselves", "Convidados do Parsec se ouvem"],
+  "Parsec sends your PC's sound to guests, including Lume call voices. It can leave out one app at a time; choosing Lume replaces the current one (usually Discord).": [
+    "Parsec sends your PC's sound to guests, including Lume call voices. It can leave out one app at a time; choosing Lume replaces the current one (usually Discord).",
+    "O Parsec envia o som do seu PC aos convidados, inclusive as vozes da chamada no Lume. Ele só consegue ignorar um app por vez; escolher o Lume substitui o atual (normalmente o Discord)."
+  ],
+  "Leave Lume out of Parsec": ["Leave Lume out of Parsec", "Tirar o Lume do áudio do Parsec"],
+  "Parsec is set to leave Lume out.": ["Parsec is set to leave Lume out.", "O Parsec está configurado para ignorar o Lume."],
+  "Quit Parsec completely (tray icon → Quit), then try again.": [
+    "Quit Parsec completely (tray icon → Quit), then try again.",
+    "Feche o Parsec por completo (ícone na bandeja → Sair) e tente de novo."
+  ],
+  "Could not change Parsec's settings.": ["Could not change Parsec's settings.", "Não foi possível alterar a configuração do Parsec."],
+  "Parsec is open and may send call voices back to your guests. Fix it in Settings → Voice & Video.": [
+    "Parsec is open and may send call voices back to your guests. Fix it in Settings → Voice & Video.",
+    "O Parsec está aberto e pode devolver as vozes da chamada aos seus convidados. Corrija em Configurações → Voz e vídeo."
+  ],
 } as const;
 
 export type MessageKey = keyof typeof messages;

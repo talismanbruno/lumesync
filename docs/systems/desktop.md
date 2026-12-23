@@ -458,7 +458,7 @@ The main process intercepts `getDisplayMedia()` via `session.defaultSession.setD
 3. Sources serialized (id, name, thumbnail data URL, app icon data URL, isScreen flag) and sent to renderer via `screen-share-sources` IPC
 4. Renderer shows custom picker UI, user selects a source
 5. Renderer sends `screen-share-selected` IPC with `sourceId` (or `null` to cancel) and `shareAudio` flag
-6. Main process calls `callback({ video: selectedSource, audio: 'loopback' })` (audio only if `shareAudio` is true)
+6. Main process calls `callback({ video: selectedSource, audio: 'loopback' })` (audio only if `shareAudio` is true; on Windows, windows omit it and use native per-application capture)
 
 No sources (0 results) typically means Screen Recording permission not granted on macOS.
 
@@ -1032,7 +1032,8 @@ Windows builds require the Framework64 v4.0.30319 compiler. No third-party audio
 driver, Node native addon or extra npm dependency is installed.
 
 The renderer cannot choose a PID, executable, command or capture mode. Main fixes
-the exclusion PID to its own process tree. Starting requires an unconsumed,
+the exclusion PID to its own process tree and passes the window handle from the
+selected source; the helper resolves its application or falls back to exclusion. Starting requires an unconsumed,
 two-minute grant created by an explicit screen/window selection with audio
 enabled, from the main app frame. Stop is scoped to the generated capture ID.
 Navigations, renderer loss and quit revoke capture. The helper also watches stdin
@@ -1046,8 +1047,17 @@ queued audio and discards stale latency after renderer stalls.
 Validation commands after compiling desktop:
 - node scripts/windows-screen-audio-smoke.cjs <electron.exe>
 - node scripts/windows-screen-audio-flow.cjs <electron.exe>
+- node scripts/windows-app-audio-smoke.cjs <electron.exe> (per-application capture)
 
 The first checks native exclusion with sibling synthetic sources. The second
 uses production preload, transport, worklet and MediaStreamTrack, then sends the
 track through a local WebRTC peer pair and measures it at the receiver. These
 are local synthetic tests, not a two-person LiveKit acceptance call.
+
+## Parsec echo setting (22/12/2026)
+
+`src/parsecEcho.ts` reads `%APPDATA%/Parsec/config.json`. Bridge:
+`getParsecEchoStatus()` -> `{ installed, running, excludesLume }` and
+`excludeLumeFromParsec()` -> `'ok' | 'running' | 'unavailable'`. It writes only
+`echo_app_selection`, only after a user click and while `parsecd.exe` is closed,
+keeps `config.json.lume-backup`, and never rewrites an unrecognized format.

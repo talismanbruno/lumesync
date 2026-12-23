@@ -5,6 +5,7 @@ import { Toggle } from '../../ui/Toggle';
 import { VideoSection } from './VideoSection';
 import { AudioInputSection } from './AudioInputSection';
 import { AudioOutputSection } from './AudioOutputSection';
+import { ParsecEchoSection } from './ParsecEchoSection';
 
 export function VoicePanel() {
   const echoCancellation = useVoiceStore((s) => s.echoCancellation);
@@ -24,6 +25,7 @@ export function VoicePanel() {
 
       <AudioInputSection />
       <AudioOutputSection />
+      <ParsecEchoSection />
 
       <div>
         <div className="text-[11px] font-semibold text-txt-tertiary uppercase tracking-wider mb-1.5">

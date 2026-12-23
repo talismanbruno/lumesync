@@ -17,6 +17,16 @@ export class ScreenAudioPackets {
   }
 }
 
+/** `application`: only the shared window's process tree. `system`: everything except Lume. */
+export type ScreenAudioScope = 'application' | 'system';
+export interface ScreenAudioCapture { id: string; sampleRate: number; channels: number; scope: ScreenAudioScope }
+
+/** Electron window source ids are `window:<HWND>:<n>`; screens have no owning application. */
+export function windowHandleFromSource(sourceId: string): string | null {
+  const handle = /^window:(\d{1,20}):/.exec(sourceId)?.[1];
+  return handle && handle !== '0' ? handle : null;
+}
+
 export class WindowsScreenAudio {
   private current: { id: string; child: ChildProcessWithoutNullStreams; stop: () => void } | null = null;
   constructor(private executable: string, private excludedProcess: number) {}
@@ -28,10 +38,10 @@ export class WindowsScreenAudio {
     capture.stop();
   }
 
-  start(onData: (id: string, pcm: Uint8Array) => void, onEnd: (id: string) => void): Promise<{ id: string; sampleRate: number; channels: number }> {
+  start(onData: (id: string, pcm: Uint8Array) => void, onEnd: (id: string) => void, windowHandle: string | null = null): Promise<ScreenAudioCapture> {
     this.stop();
     const id = randomUUID();
-    const child = spawn(this.executable, [String(this.excludedProcess)], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
+    const child = spawn(this.executable, [String(this.excludedProcess), ...(windowHandle ? [windowHandle] : [])], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
     return new Promise((resolve, reject) => {
       let ready = false;
       let finished = false;
@@ -56,10 +66,11 @@ export class WindowsScreenAudio {
       });
       child.stderr.on('data', (bytes: Buffer) => {
         errorText = (errorText + bytes.toString()).slice(-4096);
-        if (!ready && !finished && errorText.includes('READY 48000 2')) {
+        const scope = /READY 48000 2 (application|system)\r?\n/.exec(errorText)?.[1] as ScreenAudioScope | undefined;
+        if (!ready && !finished && scope) {
           ready = true;
           clearTimeout(deadline);
-          resolve({ id, sampleRate: 48000, channels: 2 });
+          resolve({ id, sampleRate: 48000, channels: 2, scope });
         }
       });
       child.on('error', error => finish(error));

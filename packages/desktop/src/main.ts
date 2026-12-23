@@ -39,7 +39,8 @@ import {
   type RecoveryState,
 } from './recovery';
 import { migrateUserData } from './userDataMigration';
-import { WindowsScreenAudio } from './windowsScreenAudio';
+import { WindowsScreenAudio, windowHandleFromSource } from './windowsScreenAudio';
+import { excludeLumeFromParsec, getParsecEchoStatus } from './parsecEcho';
 import type { AppUpdater } from 'electron-updater';
 import { configureDesktopUpdater } from './desktopUpdater';
 import { attachWindowVisibility, isWindowVisible } from './windowVisibility';
@@ -68,6 +69,7 @@ app.setName('Lume');
 
 let mainWindow: BrowserWindow | null = null;
 let nativeScreenAudioGrant = 0;
+let nativeScreenAudioWindow: string | null = null;
 const nativeScreenAudio = new WindowsScreenAudio(
   app.isPackaged
     ? path.join(process.resourcesPath, 'app.asar.unpacked', 'resources', 'native', 'LumeProcessAudio.exe')
@@ -76,6 +78,7 @@ const nativeScreenAudio = new WindowsScreenAudio(
 );
 function revokeNativeScreenAudio(): void {
   nativeScreenAudioGrant = 0;
+  nativeScreenAudioWindow = null;
   nativeScreenAudio.stop();
 }
 const keybindManager = new KeybindManager();
@@ -547,7 +550,13 @@ function registerIpcHandlers(): void {
     return nativeScreenAudio.start(
       (id, pcm) => { if (!contents.isDestroyed()) contents.send('screen-audio-data', { id, pcm }); },
       (id) => { if (!contents.isDestroyed()) contents.send('screen-audio-ended', { id }); },
+      nativeScreenAudioWindow,
     );
+  });
+  ipcMain.handle('get-parsec-echo-status', () => getParsecEchoStatus());
+  ipcMain.handle('exclude-lume-from-parsec', (event) => {
+    if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame) throw new Error('Untrusted sender');
+    return excludeLumeFromParsec();
   });
   ipcMain.on('stop-screen-audio', (event, id: unknown) => {
     if (event.sender !== mainWindow?.webContents || typeof id !== 'string') return;
@@ -996,8 +1005,11 @@ if (!gotTheLock) {
         revokeNativeScreenAudio();
         if (process.platform === 'win32' && shareAudio && request.audioRequested) {
           nativeScreenAudioGrant = Date.now() + 120_000;
+          nativeScreenAudioWindow = windowHandleFromSource(selected.id);
         }
-        callback({ video: selected, ...(shareAudio && request.audioRequested ? { audio: 'loopback' } : {}) });
+        // Sharing a window must carry that application's sound only. Chromium's
+        // loopback is device-wide, so the native per-application capture supplies it.
+        callback({ video: selected, ...(shareAudio && request.audioRequested && !nativeScreenAudioWindow ? { audio: 'loopback' } : {}) });
       } catch (err) {
         console.error('[Main:ScreenShare] Handler error:', err);
         // @ts-ignore — deny the request without crashing

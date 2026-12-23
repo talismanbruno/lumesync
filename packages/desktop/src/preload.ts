@@ -90,6 +90,10 @@ contextBridge.exposeInMainWorld('backspace', {
     return () => { ipcRenderer.removeListener('open-internal-route', handler); };
   },
 
+  // Parsec re-broadcasts the host's sound to its guests, including Lume call voices
+  getParsecEchoStatus: () => ipcRenderer.invoke('get-parsec-echo-status'),
+  excludeLumeFromParsec: () => ipcRenderer.invoke('exclude-lume-from-parsec'),
+
   // Screen share picker coordination
   startScreenAudio: () => ipcRenderer.invoke('start-screen-audio'),
   stopScreenAudio: (id: string) => ipcRenderer.send('stop-screen-audio', id),
