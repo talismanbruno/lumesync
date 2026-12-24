@@ -1,6 +1,6 @@
 # Lume landing page
 
-Landing pública do Lume. A abertura, o texto e o perfil animado foram aprovados em preview local. As capturas mostram a interface real com contas e mensagens fictícias; o perfil usa o componente real de personalização do aplicativo.
+Landing pública do Lume. As capturas usam contas e mensagens fictícias, e a prévia de perfil incorpora o componente de personalização do aplicativo.
 
 - Vercel: selecione `landing` como **Root Directory** e deixe o framework como **Other**.
 - GitHub Pages: publique o conteúdo desta pasta na raiz da branch escolhida.
@@ -40,3 +40,13 @@ As licenças ISC/MIT e os créditos estão em `licenses/lucide.txt`, obtidos de
 https://github.com/lucide-icons/lucide/blob/main/LICENSE.
 
 O perfil é distribuído pré-compilado em `assets/profile`. Sua entrada e dados fictícios estão em `profile-source`, e podem ser recompilados com `node scripts/build-landing-profile.mjs`. O componente e as regras de animação vêm de `packages/web/src/components/modals/settingsPanels/ProfileCustomizationEditor` e `packages/web/src/components/ui/ProfileCosmetics`.
+
+## Estrutura da página
+
+- `sky.js`: cenário único em WebGL2 (céu, nuvens, gramado noturno e o letreiro "lume" em vidro). A noite é o padrão; dia e tarde continuam no seletor.
+- `assets/app/`: tudo é gravação do aplicativo real, em uma cópia local com banco vazio e perfis fictícios. `conversa`, `chamada` e `perfil` são a gravação direta e têm o primeiro quadro (`.webp`) e o último (`-final.webp`, usado sem animação).
+- `mensagens`, `sala`, `estilo` e `transmissao` (`-cel` no celular) usam as mesmas gravações com câmera 3D e recortes da própria tela em destaque. As reações que voam foram adicionadas na edição. O servidor precisa aceitar `Range`.
+- `lume.js`: menu, vídeos (só toca o que está na tela), telas, perfil ao vivo, céu escolhido, cenas ligadas à rolagem e a comparação de 30 e 60 FPS.
+- `assets/cloud-*.webp`: nuvens renderizadas para o Lume (vermelho = luz, alfa = densidade).
+- Fontes: DM Sans (`assets/OFL.txt`) e Anton (`licenses/anton-OFL.txt`). Bandeiras: flag-icons (`licenses/flag-icons-MIT.txt`).
+

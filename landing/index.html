@@ -1,115 +1,228 @@
-﻿﻿﻿﻿<!doctype html>
-<html lang="pt-BR" data-reference="raycast" data-hook="light">
+<!doctype html>
+<html lang="pt-BR" data-sky="noite">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0b">
-  <meta name="description" content="Voz, mensagens, tela compartilhada e personalização completa, gratuita e sem assinatura.">
-  <title>Lume — Suas conversas merecem algo novo.</title><meta property="og:title" content="Lume — Suas conversas merecem algo novo."><meta property="og:description" content="A interface que você já conhece, com algo a mais. Voz, mensagens e personalização gratuita."><meta property="og:image" content="https://lumesocial.online/site/assets/lume-demo-conversas.webp">
-  <link rel="icon" href="assets/lume.png"><link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="references.css"><link rel="stylesheet" href="lume.css"><link rel="stylesheet" href="hook.css"><link rel="stylesheet" href="hero-motion.css"><link rel="stylesheet" href="refinement.css"><link rel="stylesheet" href="performance.css">
-</head>
-<body class="chosen-direction">
-  <div class="landing expanded-landing">
-    <div class="light-composition" aria-hidden="true"><div class="light-tapes"><div class="tape tape-one"></div><div class="tape tape-two"></div><div class="tape tape-three"></div><div class="tape tape-four"></div><div class="tape tape-five"></div></div><div class="grain"></div><div class="light-vignette"></div></div>
-    <header class="site-nav-wrap">
-      <nav class="site-nav" aria-label="Navegação principal">
-        <a class="site-brand" href="#inicio" aria-label="Lume, início"><img src="assets/lume.png" alt="" width="40" height="40"></a>
-        <div class="main-nav-links"><a href="#desempenho" data-section="desempenho">Por que Lume</a><a href="#produto" data-section="produto">O aplicativo</a><a href="#personalizacao" data-section="personalizacao">Seu perfil</a><a href="#downloads" data-smart-download>Downloads</a></div>
-        <div class="nav-end"><a class="site-login" href="https://lumesocial.online/app/login" target="_blank" rel="noopener">Entrar</a><a class="site-open" href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Abrir o Lume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div>
-        <div id="mobile-menu" class="mobile-menu" hidden><a href="#desempenho">Por que Lume <span>01</span></a><a href="#produto">O aplicativo <span>02</span></a><a href="#personalizacao">Seu perfil <span>03</span></a><a href="#downloads" data-smart-download>Baixar o Lume <span>04</span></a><div><a href="https://lumesocial.online/app/login" target="_blank" rel="noopener">Entrar na minha conta ↗</a></div></div>
-      </nav>
-    </header>
-    <main>
-      <section id="inicio" class="hero home-hero" aria-labelledby="hero-title"><canvas id="hero-light" aria-hidden="true"></canvas><div class="hero-copy"><h1 id="hero-title"><span class="hero-title-line">Suas conversas</span><br><span class="hero-title-line">merecem algo novo.</span></h1><p class="description">A interface que você já conhece, com algo a mais.<span class="hero-specifics">Voz, mensagens, tela compartilhada e personalização gratuita.</span></p><div class="hero-actions"><a class="primary-button" data-smart-download href="#downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg> <span data-download-label>Baixar o Lume</span></a><a class="browser-link" href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Abrir no navegador <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><div class="installer-trust"><a class="hero-installer-report" data-current-installer-report hidden href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg><span><strong>Confira no VirusTotal</strong><small data-current-report-label></small></span></a><details class="installer-reports"><summary class="other-installer-reports">Outros sistemas <span aria-hidden="true" class="report-chevron">⌄</span></summary><div class="installer-reports-panel"><p>Análises públicas · versão 1.0.0-beta.25</p><div class="installer-reports-list"><a data-installer-report data-report-platform="windows" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x64.exe" data-report-sha256="a1530f93f4a49c3ae8170e7390b8768ce19be50d2adc60f75d16ce758af0f8de" href="https://www.virustotal.com/gui/file/a1530f93f4a49c3ae8170e7390b8768ce19be50d2adc60f75d16ce758af0f8de/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x64.exe"><span>Windows · x64</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="windows" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.exe" data-report-sha256="34671705ab7492e3a7721c5b849369e94b046adeb2afab0d28d3bdbd87b4ced7" href="https://www.virustotal.com/gui/file/34671705ab7492e3a7721c5b849369e94b046adeb2afab0d28d3bdbd87b4ced7/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.exe"><span>Windows · ARM64</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="android" data-report-arch="" data-report-filename="Lume-1.0.0-beta.25-android.apk" data-report-sha256="6413715dab3e2385b3cc78bce74a3215c5af2a979978bf68cecd6c4bec0f9ec6" href="https://www.virustotal.com/gui/file/6413715dab3e2385b3cc78bce74a3215c5af2a979978bf68cecd6c4bec0f9ec6/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-android.apk"><span>Android</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="mac" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.dmg" data-report-sha256="4ab9b0723ae11d17f6d85010338c47debc43728fcdaa7ad803ab839ca3af23fe" href="https://www.virustotal.com/gui/file/4ab9b0723ae11d17f6d85010338c47debc43728fcdaa7ad803ab839ca3af23fe/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.dmg"><span>macOS · Apple Silicon</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="mac" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x64.dmg" data-report-sha256="aceda010c6fe5963cd8f1a7aa2fbfd0dc3753a368a634aa15a7a28fa798a0236" href="https://www.virustotal.com/gui/file/aceda010c6fe5963cd8f1a7aa2fbfd0dc3753a368a634aa15a7a28fa798a0236/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x64.dmg"><span>macOS · Intel</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="linux" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x86_64.AppImage" data-report-sha256="67c0a41ede6fd40e68582a16950ca6a632cb9084d48e08f4a277788fc7425efd" href="https://www.virustotal.com/gui/file/67c0a41ede6fd40e68582a16950ca6a632cb9084d48e08f4a277788fc7425efd/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x86_64.AppImage"><span>Linux · x64</span><span>Ver análise ↗</span></a><a data-installer-report data-report-platform="linux" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.AppImage" data-report-sha256="7a401e458ed204c56db553920c421e3e72f6f02e00ae3c3f210fafaddba2a99a" href="https://www.virustotal.com/gui/file/7a401e458ed204c56db553920c421e3e72f6f02e00ae3c3f210fafaddba2a99a/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.AppImage"><span>Linux · ARM64</span><span>Ver análise ↗</span></a></div><small>O resultado vale para o arquivo analisado e não é uma garantia absoluta de segurança.</small></div></details></div><p class="platforms">Windows <span>·</span> macOS <span>·</span> Linux <span>·</span> Android</p><a class="small-signature" href="#desempenho"><span>Veja o que muda com o Lume</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a></div></section>
-      <section id="desempenho" class="performance-section content-width" aria-labelledby="performance-title"><div id="lume-performance">
-    <h2 class="lp-section-kicker" id="performance-title">DÁ PRA SENTIR A DIFERENÇA.</h2>
-    <div class="lp-feature-grid">
-      <article class="lp-performance-card lp-startup-card" aria-label="4,7 vezes mais rápido para abrir neste teste">
-        <div class="lp-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="timer" aria-hidden="true" class="lucide lucide-timer"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg> PRONTO MAIS CEDO</div>
-        <div class="lp-big-number">4,7<span>×</span></div>
-        <h2>mais rápido<br>para abrir.</h2>
-        <p class="lp-card-description">Você já está no Lume.<br>O Discord ainda está abrindo.</p>
-        <div class="lp-race" aria-label="Percurso de abertura: Lume conclui em 4,22 segundos e Discord em 19,81 segundos">
-          <div class="lp-race-top"><span>DO CLIQUE AO APP PRONTO</span><span class="lp-timer" aria-hidden="true">0,00 s</span></div>
-          <div class="lp-runner lp-lume">
-            <div class="lp-runner-label"><span class="lp-name">Lume <span class="lp-place"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trophy" aria-hidden="true" class="lucide lucide-trophy"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"></path><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"></path><path d="M18 9h1.5a1 1 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6 9H4.5a1 1 0 0 1 0-5H6"></path></svg> 1º · PRONTO</span></span><strong>4,22 <small>s</small></strong></div>
-            <div class="lp-track-wrap"><div class="lp-track"><div class="lp-fill"></div></div><div class="lp-marker-path" aria-hidden="true"><span class="lp-racer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" aria-hidden="true" class="lucide lucide-rocket"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg><span class="lp-victory-spark" style="--spark-x:-28px;--spark-y:-22px"></span><span class="lp-victory-spark" style="--spark-x:-8px;--spark-y:-32px"></span><span class="lp-victory-spark" style="--spark-x:16px;--spark-y:-26px"></span><span class="lp-victory-spark" style="--spark-x:-31px;--spark-y:7px"></span><span class="lp-victory-spark" style="--spark-x:20px;--spark-y:16px"></span><span class="lp-victory-spark" style="--spark-x:-10px;--spark-y:27px"></span></span></div><div class="lp-finish-line" aria-hidden="true"></div></div>
-          </div>
-          <div class="lp-runner lp-discord">
-            <div class="lp-runner-label"><span class="lp-name">Discord <span class="lp-place">2º · PRONTO</span></span><strong>19,81 <small>s</small></strong></div>
-            <div class="lp-track-wrap"><div class="lp-track"><div class="lp-fill"></div></div><div class="lp-marker-path" aria-hidden="true"><span class="lp-racer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="turtle" aria-hidden="true" class="lucide lucide-turtle"><path d="m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4Z"></path><path d="M4.82 7.9 8 10"></path><path d="M15.18 7.9 12 10"></path><path d="M16.93 10H20a2 2 0 0 1 0 4H2"></path></svg></span></div><div class="lp-finish-line" aria-hidden="true"></div></div>
-          </div>
-          <div class="lp-race-status" role="status" aria-live="polite">Os dois partem juntos.</div>
-          <button class="lp-replay cursor-interaction" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="rotate-ccw" aria-hidden="true" class="lucide lucide-rotate-ccw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg> Repetir corrida</button>
-        </div>
-      </article>
-      <article class="lp-performance-card" aria-label="55% menos RAM em chamada neste teste: Lume 274 MB, Discord 612 MB">
-        <div class="lp-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="memory-stick" aria-hidden="true" class="lucide lucide-memory-stick"><path d="M12 12v-2"></path><path d="M12 18v-2"></path><path d="M16 12v-2"></path><path d="M16 18v-2"></path><path d="M2 11h1.5"></path><path d="M20 18v-2"></path><path d="M20.5 11H22"></path><path d="M4 18v-2"></path><path d="M8 12v-2"></path><path d="M8 18v-2"></path><rect x="2" y="6" width="20" height="10" rx="2"></rect></svg> LEVE DURANTE A CHAMADA</div>
-        <div class="lp-big-number">55<span>%</span></div>
-        <h2>menos RAM.<br>Mais espaço pra você.</h2>
-        <p class="lp-card-description">Converse e deixe espaço<br>para o resto acontecer.</p>
-        <div class="lp-memory-chart" role="img" aria-label="Memória em chamada: Lume 274 megabytes e Discord 612 megabytes. As barras usam a mesma escala.">
-          <div class="lp-memory-column"><div class="lp-memory-plot"><strong>274 <small>MB</small></strong><div class="lp-memory-mark"></div></div><span>Lume</span></div>
-          <div class="lp-memory-column lp-discord"><div class="lp-memory-plot"><strong>612 <small>MB</small></strong><div class="lp-memory-mark"></div></div><span>Discord</span></div>
-        </div>
-        <p class="lp-memory-note">Consumo de memória durante chamada.</p>
-      </article>
-
-      <article class="lp-capability-card" aria-label="Arquivos de até 100 MB: cinco vezes o limite padrão de 20 MB do Discord gratuito e duas vezes os 50 MB do Nitro Basic">
-        <div class="lp-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-up" aria-hidden="true" class="lucide lucide-file-up"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M12 12v6"></path><path d="m15 15-3-3-3 3"></path></svg> MAIS ESPAÇO PRA ENVIAR</div>
-        <div class="lp-capability-value lp-upload-value">5<span>×</span></div>
-        <h2>o limite de upload<br>do Discord gratuito.</h2>
-        <p>Até <strong>100 MB por arquivo.</strong><br>Sem assinatura.</p>
-        <div class="lp-upload-compare" aria-label="Comparação de limite por arquivo: Lume 100 MB, Discord gratuito 20 MB">
-          <div class="lp-upload-row"><span>Lume</span><strong>100 MB</strong></div>
-          <div class="lp-upload-track"><div class="lp-upload-fill"></div></div>
-          <div class="lp-upload-row"><span>Discord gratuito</span><strong>20 MB</strong></div>
-          <div class="lp-upload-track"><div class="lp-upload-fill lp-upload-fill-discord"></div></div>
-          <div class="lp-upload-advantage">Seu arquivo inteiro, sem apertar.</div>
-          <div class="lp-plan-note">2× o limite do Discord Nitro Basic.</div>
-        </div>
-      </article>
-      <article class="lp-capability-card" aria-label="Compartilhamento de tela em até Full HD 1080p a 60 quadros por segundo, sem assinatura">
-        <div class="lp-card-kicker"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="monitor-play" aria-hidden="true" class="lucide lucide-monitor-play"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"></path><path d="M12 17v4"></path><path d="M8 21h8"></path><rect x="2" y="3" width="20" height="14" rx="2"></rect></svg> SUA TELA EM OUTRO NÍVEL</div>
-        <div class="lp-capability-value lp-stream-value">Full HD</div>
-        <div class="lp-stream-fps">60<span>FPS</span></div>
-        <h2>Mostre cada detalhe.</h2>
-        <p>Compartilhe sua tela em até 1080p<br>a 60 quadros por segundo.</p>
-        <div class="lp-stream-preview">
-          <div class="lp-screen"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="monitor-play" aria-hidden="true" class="lucide lucide-monitor-play"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z"></path><path d="M12 17v4"></path><path d="M8 21h8"></path><rect x="2" y="3" width="20" height="14" rx="2"></rect></svg> 1920 × 1080</div>
-          <div class="lp-stream-note"><span>Compartilhamento de tela</span><span>Sem assinatura.</span></div>
-        </div>
-      </article>
-    </div>
-    <p class="lp-foot">Abertura e RAM: teste local informado, com valores arredondados. A qualidade da transmissão depende da conexão e do dispositivo.</p>
-  </div></section>
-      <section id="diferenciais" class="reasons content-width" aria-labelledby="reasons-title">
-        <div class="section-intro"><span class="section-kicker"><i></i> POR QUE LUME</span><h2 id="reasons-title">A personalização que<br><span>você sempre quis. Grátis.</span></h2><p>Seu perfil completo, do seu jeito.<br class="desktop-only"> Sem assinatura para personalizar.</p></div>
-        <div class="reason-list">
-          <article class="reason"><div class="reason-top"><span class="reason-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span><span class="reason-index">01 / SUA IDENTIDADE</span></div><h3>Personalização completa.</h3><p>GIFs no avatar, banners, molduras, efeitos e estilos de nome. Personalização completa, disponível gratuitamente.</p><a href="#personalizacao">Veja as possibilidades <span>↗</span></a></article>
-          <article class="reason"><div class="reason-top"><span class="reason-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M3 8h18"/></svg></span><span class="reason-index">02 / SEU ACESSO</span></div><h3>Teste antes de instalar.</h3><p>Crie sua conta e abra o Lume no navegador. Conheça a interface e converse antes de baixar nada.</p><a href="#downloads">Escolha sua versão <span>↗</span></a></article>
-          <article class="reason"><div class="reason-top"><span class="reason-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span><span class="reason-index">03 / SUAS COMUNIDADES</span></div><h3>Todos juntos, por texto ou voz.</h3><p>Crie comunidades, organize os canais e envie o convite. Todos se reúnem por texto ou voz.</p><a href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Conheça o Lume <span>↗</span></a></article>
-        </div>
-      </section>
-      <section id="produto" class="product-section content-width" aria-labelledby="product-title">
-        <div class="product-heading"><div><span class="section-kicker"><i></i> POR DENTRO DO LUME</span><h2 id="product-title">Conheça seu<br><span>próximo app.</span></h2></div><p>Conversas organizadas em canais.<br>Salas de voz para conversar.<br>Um perfil que acompanha você.</p></div>
-        <div class="capture-shell"><div class="capture-toolbar"><div class="capture-tabs" role="tablist" aria-label="Telas reais do Lume"><button type="button" id="tab-conversas" role="tab" aria-selected="true" aria-controls="capture-panel" data-capture="conversas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg> Conversas</button><button type="button" id="tab-editor" role="tab" aria-selected="false" aria-controls="capture-panel" data-capture="editor" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg> Editor de perfil</button></div><button type="button" class="expand-capture" aria-label="Ampliar captura real do Lume"><span>Ampliar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div><div id="capture-panel" role="tabpanel" aria-labelledby="tab-conversas" tabindex="0"><img id="main-capture" src="assets/lume-demo-conversas.webp" alt="Captura real do Lume mostrando o Espaço Demo, canais, perfis fictícios e mensagens de demonstração." width="1360" height="900" loading="lazy" decoding="async"></div><div class="capture-caption"><span><i></i> CAPTURA REAL DO APLICATIVO</span><span>Perfis e mensagens fictícios de demonstração.</span></div></div>
-        <div class="product-footnote"><p id="capture-description">Canais, mensagens e presença em uma tela real do Lume.</p><a href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Experimente no navegador <span>↗</span></a></div>
-      </section>
-      <section id="personalizacao" class="personal-section content-width" aria-labelledby="personal-title">
-        <div class="profile-stage"><div class="profile-stage-aura"></div><span class="profile-stage-label"><i></i> PRÉVIA AO VIVO DO LUME</span><div class="live-profile-shell"><iframe id="live-profile" title="Perfil personalizado real do Lume, com moldura, banner e efeitos animados" src="assets/profile/index.html" loading="lazy" referrerpolicy="no-referrer" style="height:560px"></iframe></div><div class="profile-live-controls"><span class="profile-live-status">Perfil real · conteúdo demo</span><button type="button" class="replay-profile">Rever efeito <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg></button></div></div>
-        <div class="personal-copy"><span class="section-kicker"><i></i> PERSONALIZAÇÃO GRATUITA</span><h2 id="personal-title">Seu perfil.<br>Do seu jeito.<br><span>Sem pagar por isso.</span></h2><p>Banner e avatar com imagem ou GIF. Molduras, decorações, nome em degradê e efeitos animados. Personalização completa para combinar do seu jeito.</p><p>Esse é um perfil real do Lume, com conteúdo de demonstração. Veja os efeitos em movimento e imagine o seu.</p><ul class="personal-features"><li>Banners e bandeiras</li><li>Decorações de avatar</li><li>Molduras de perfil</li><li>Placas de identificação</li><li>Cores e estilos de nome</li><li>Efeitos de perfil</li></ul><a class="personal-link" href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Comece pelo seu perfil <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
-      </section>
-      <section id="downloads" class="download-section content-width" aria-labelledby="download-title"><div class="download-heading"><h2 id="download-title"><span>Só falta você.</span></h2><div><p>Baixe para o seu sistema ou use no navegador.</p><a href="https://lumesocial.online/app/register" target="_blank" rel="noopener">Abrir o Lume agora <span>↗</span></a></div></div><div class="download-options"><a data-platform-download="windows" href="https://github.com/talismanbruno/lumesync/releases/download/v1.0.0-beta.27/Lume-1.0.0-beta.27-x64.exe"><span class="download-type">COMPUTADOR</span><strong>Windows <span>↙</span></strong><small>Instalador para Intel e AMD</small></a><a data-platform-download="mac" href="https://lumesocial.online/app/download/mac" target="_blank" rel="noopener"><span class="download-type">COMPUTADOR</span><strong>macOS <span>↙</span></strong><small>Apple Silicon e Intel</small></a><a data-platform-download="linux" href="https://github.com/talismanbruno/lumesync/releases/tag/v1.0.0-beta.27" target="_blank" rel="noopener"><span class="download-type">COMPUTADOR</span><strong>Linux <span>↙</span></strong><small>AppImage e .deb</small></a><a data-platform-download="android" href="https://github.com/talismanbruno/lumesync/releases/download/v1.0.0-beta.27/Lume-1.0.0-beta.27-android.apk"><span class="download-type">CELULAR</span><strong>Android <span>↙</span></strong><small>Baixe o APK</small></a></div><p class="download-more"><span id="download-version">Versão beta 27</span><a id="all-releases" href="https://github.com/talismanbruno/lumesync/releases" target="_blank" rel="noopener">Todas as versões e arquiteturas ↗</a></p></section>
-    </main>
-    <footer class="site-footer content-width"><div><a class="site-brand" href="#inicio" aria-label="Voltar ao início"><img src="assets/lume.png" alt=""><span>lume</span></a><p>Converse. Compartilhe. Fique mais um pouco.</p></div><div class="footer-links"><a href="https://github.com/talismanbruno/lumesync" target="_blank" rel="noopener">Código aberto ↗</a><a href="https://lumesocial.online/app/login" target="_blank" rel="noopener">Entrar no Lume ↗</a><span>© 2026 Lume</span></div></footer>
-  </div>
-  <aside class="local-review"><span>CONTROLE DE MOVIMENTO</span><div><button class="replay-intro" type="button" aria-label="Rever animação de abertura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></svg><span>Rever abertura</span></button><button class="motion-control" type="button" aria-label="Pausar animações" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><span>Pausar movimento</span></button></div></aside>
-  <dialog class="screenshot-dialog" aria-label="Captura real ampliada"><div class="screenshot-dialog-header"><span>CAPTURA REAL DO LUME <small>Perfis fictícios de demonstração</small></span><button type="button" aria-label="Fechar captura ampliada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><img src="assets/lume-demo-conversas.webp" alt="Captura real ampliada do aplicativo Lume."></dialog>
-  <p id="download-status" role="status" aria-live="polite"></p>
-  <dialog id="mac-report-dialog" class="mac-download-dialog" aria-labelledby="mac-report-title"><button type="button" data-report-close aria-label="Fechar">×</button><h2 id="mac-report-title">Qual é o seu Mac?</h2><p>Escolha o processador para conferir o instalador correto no VirusTotal.</p><div data-mac-report-options></div></dialog>
-  <dialog id="mac-download-dialog" class="mac-download-dialog" aria-labelledby="mac-download-title"><button type="button" data-close aria-label="Fechar">×</button><h2 id="mac-download-title">Qual é o seu Mac?</h2><p>Escolha o processador para baixar a versão certa.</p><button type="button" data-mac-architecture="arm64"><strong>Apple Silicon</strong><span>M1, M2, M3, M4 e posteriores</span></button><button type="button" data-mac-architecture="x64"><strong>Intel</strong><span>Mac com processador Intel</span></button><small>Vamos lembrar sua escolha neste navegador.</small></dialog>
-  <script type="module" src="downloads.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#010a12">
+  <meta name="description" content="Voz, mensagens, tela compartilhada e personalização gratuita. Baixe o Lume ou use direto no navegador.">
+  <title>Lume — Suas conversas merecem algo novo.</title>
+  <meta property="og:title" content="Lume — Suas conversas merecem algo novo.">
+  <meta property="og:description" content="Voz, mensagens, tela compartilhada e personalização gratuita.">
+  <meta property="og:image" content="https://lumesocial.online/site/assets/app/chamada-final.webp">
+  <link rel="icon" href="assets/lume.png">
+  <link rel="preload" href="assets/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <script src="sky.js" defer></script>
+  <script src="lume.js" defer></script>
   <script src="performance.js" defer></script>
-  <script src="lume.js"></script><script src="hook.js"></script><script src="hero-motion.js"></script><script src="hero-choreography.js"></script><script src="scroll-motion.js"></script>
+  <script src="downloads.js" type="module"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navegação principal">
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false"><span></span><span></span></button>
+      <div id="site-menu" class="nav-links">
+        <a href="#produto">O aplicativo</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#desempenho">Desempenho</a>
+        <a href="https://github.com/talismanbruno/lumesync" target="_blank" rel="noopener">Código aberto</a>
+        <a class="menu-login" href="https://lumesocial.online/app/login">Entrar</a>
+      </div>
+      <a class="site-brand" href="#inicio" aria-label="Lume, início"><img src="assets/lume-wordmark.png" width="252" height="82" alt=""></a>
+      <div class="nav-actions">
+        <a class="nav-login" href="https://lumesocial.online/app/login">Entrar</a>
+        <a class="button button-ghost nav-web" href="https://lumesocial.online/app/register">Criar conta</a>
+        <a class="button button-light" href="#downloads" data-smart-download aria-label="Baixar o Lume">Baixar</a>
+      </div>
+    </nav>
+  </header>
+
+  <aside class="rail" aria-label="Cenário">
+    <button type="button" data-sky-choice="dia" aria-pressed="false" aria-label="Céu de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button>
+    <button type="button" data-sky-choice="tarde" aria-pressed="false" aria-label="Céu de fim de tarde"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M4 11l2 1.5M20 11l-2 1.5M8 22h8"/></svg></button>
+    <button type="button" data-sky-choice="noite" aria-pressed="true" aria-label="Céu de noite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button>
+    <button type="button" class="motion-control" aria-label="Pausar animações" aria-pressed="false">
+      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+    </button>
+  </aside>
+
+  <main id="conteudo">
+    <div id="inicio" class="opening"></div>
+
+    <section class="intro" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="display">Suas conversas merecem algo novo</h1>
+      <p class="lead">Voz, mensagens e tela com a sua turma. De graça.</p>
+      <div class="intro-actions">
+        <a class="button button-light" href="#downloads" data-smart-download><span data-download-label>Baixar o Lume</span></a>
+      </div>
+      <p class="prompt" aria-hidden="true"><img src="assets/lume.png" width="22" height="22" alt=""><span data-prompt>Chamar a turma pra jogar</span></p>
+      <div class="trio">
+        <article class="pane is-active" data-step>
+          <div class="pane-art"><video data-film src="assets/app/mensagens.mp4" poster="assets/app/mensagens.webp" muted playsinline loop preload="none" width="760" height="800" aria-label="Conversa no Lume: Rafa chama a turma, Marina reage, responde e Bia entra na brincadeira."></video></div>
+          <h2>Converse</h2><p>Mensagens, GIFs, reações e arquivos de até 100 MB.</p>
+        </article>
+        <article class="pane" data-step>
+          <div class="pane-art"><video data-film src="assets/app/sala.mp4" poster="assets/app/sala.webp" muted playsinline loop preload="none" width="760" height="800" aria-label="Sala de voz no Lume: a turma entra, conversa e abre a transmissão do Rafa."></video></div>
+          <h2>Chame</h2><p>Voz e vídeo no privado ou na sala da turma.</p>
+        </article>
+        <article class="pane" data-step>
+          <div class="pane-art"><video data-film src="assets/app/estilo.mp4" poster="assets/app/estilo.webp" muted playsinline loop preload="none" width="760" height="800" aria-label="Editor de perfil do Lume: Marina escolhe a bandeira do banner e o estilo do nome."></video></div>
+          <h2>Personalize</h2><p>Banner, moldura, efeitos e nome do seu jeito.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="strip" aria-labelledby="strip-title">
+      <h2 id="strip-title">O que a sua turma já ganha de graça</h2>
+      <div class="marquee"><ul>
+        <li>GIF no avatar</li><li>Tela em 1080p</li><li>60 FPS</li><li>Arquivos de 100 MB</li><li>Molduras</li><li>Efeitos de perfil</li><li>Salas de voz</li><li>Estilos de nome</li>
+      </ul><ul aria-hidden="true">
+        <li>GIF no avatar</li><li>Tela em 1080p</li><li>60 FPS</li><li>Arquivos de 100 MB</li><li>Molduras</li><li>Efeitos de perfil</li><li>Salas de voz</li><li>Estilos de nome</li>
+      </ul></div>
+    </section>
+
+    <section id="produto" class="reel-section" aria-label="O Lume em movimento">
+      <p class="stage-line" data-reel aria-hidden="true">a call que vira a noite</p>
+      <div class="stage">
+        <video data-film data-phone="transmissao-cel" src="assets/app/transmissao.mp4" poster="assets/app/transmissao.webp" muted playsinline loop preload="none" width="1600" height="900" aria-label="O Lume em uma chamada: Rafa transmite uma corrida e a turma assiste junto."></video>
+      </div>
+      <a class="button button-ghost" href="https://lumesocial.online/app/register">Abrir no navegador</a>
+    </section>
+
+    <section class="shout" aria-labelledby="shout-title">
+      <h2 id="shout-title" class="poster" aria-label="Todo mundo na mesma call."><span aria-hidden="true">Todo mundo</span><span aria-hidden="true">na mesma call.</span></h2>
+    </section>
+
+    <section class="tour" aria-label="Telas do aplicativo">
+      <div id="capture-panel" class="tour-screen" role="tabpanel" aria-labelledby="tab-conversas">
+        <video data-film src="assets/app/conversa.mp4" poster="assets/app/conversa.webp" data-still="assets/app/conversa-final.webp" muted playsinline preload="none" width="1440" height="900" data-view="conversas" class="is-active" aria-label="Conversa no Lume: Rafa avisa que abriu a sala, Marina reage e responde. Perfis fictícios."></video>
+        <video data-film src="assets/app/chamada.mp4" poster="assets/app/chamada.webp" data-still="assets/app/chamada-final.webp" muted playsinline preload="none" width="1440" height="900" data-view="chamada" aria-label="Sala de voz no Lume: Marina entra, Rafa transmite um jogo e a turma assiste. Perfis fictícios."></video>
+        <video data-film src="assets/app/perfil.mp4" poster="assets/app/perfil.webp" data-still="assets/app/perfil-final.webp" muted playsinline preload="none" width="1440" height="900" data-view="editor" aria-label="Editor de perfil do Lume: Marina troca o banner, o estilo do nome e o status, e salva. Perfil fictício."></video>
+        <button type="button" class="expand-capture">Ampliar</button>
+      </div>
+      <div class="tour-tabs" role="tablist" aria-label="Telas do Lume">
+        <button type="button" id="tab-conversas" role="tab" aria-selected="true" aria-controls="capture-panel" data-capture="conversas">Conversas</button>
+        <button type="button" id="tab-chamada" role="tab" aria-selected="false" aria-controls="capture-panel" data-capture="chamada" tabindex="-1">Chamada</button>
+        <button type="button" id="tab-editor" role="tab" aria-selected="false" aria-controls="capture-panel" data-capture="editor" tabindex="-1">Editor de perfil</button>
+      </div>
+    </section>
+
+    <section id="recursos" class="features width" aria-labelledby="features-title">
+      <div class="heading">
+        <h2 id="features-title">Tudo da sua turma <em>num lugar só</em>.</h2>
+        <p>Converse, ligue e compartilhe a tela sem trocar de aplicativo.</p>
+      </div>
+      <div class="bento">
+        <article class="pane wide fps-card">
+          <h3>Sua tela em Full HD, a 60 FPS</h3>
+          <p>Com mais quadros por segundo, o movimento chega mais suave para quem assiste.</p>
+          <div class="fps-view"><canvas id="fps-demo" role="img" aria-label="Comparação de movimento: a 60 quadros por segundo o rastro é duas vezes mais contínuo que a 30."></canvas><span class="fps-30">30 FPS</span><span class="fps-60">60 FPS</span></div>
+          <small>A qualidade depende da conexão e do dispositivo.</small>
+        </article>
+        <article class="pane narrow">
+          <h3>Metade da memória em chamada</h3>
+          <p>No nosso teste, o Lume usou 55% menos que o Discord.</p>
+          <div class="columns" role="img" aria-label="Memória em chamada: Lume 274 MB, Discord 612 MB">
+            <div style="--size:44.8%" class="ours"><span>274 MB</span><b>Lume</b></div><div style="--size:100%"><span>612 MB</span><b>Discord</b></div>
+          </div>
+        </article>
+        <article class="pane narrow profile-card">
+          <h3>Seu perfil, do seu jeito</h3>
+          <p>Moldura, banner, efeitos e estilos de nome liberados para todo mundo.</p>
+          <iframe id="live-profile" title="Perfil de demonstração do Lume com moldura, banner e efeitos animados" src="assets/profile/index.html" loading="lazy" referrerpolicy="no-referrer" height="540"></iframe>
+          <div class="profile-controls"><span class="profile-live-status">Perfil de demonstração</span><button type="button" class="button button-ghost replay-profile" disabled>Rever efeito</button></div>
+        </article>
+        <article id="desempenho" class="pane wide race-card">
+          <div id="lume-performance">
+            <h3>Abra e pronto</h3>
+            <p>Do clique até o aplicativo estar pronto para usar, no nosso teste.</p>
+            <p class="race-number">4,7×</p>
+            <p class="race-title">mais rápido para abrir que o Discord.</p>
+            <div class="lp-race" role="group" aria-label="Tempo de abertura neste teste: Lume 4,22 segundos, Discord 19,81 segundos">
+            <div class="lp-runner lp-lume">
+              <div class="lp-label"><span>Lume</span><strong>4,22 s</strong></div>
+              <div class="lp-track"><div class="lp-fill"></div><div class="lp-path"><span class="lp-racer"></span></div></div>
+            </div>
+            <div class="lp-runner lp-discord">
+              <div class="lp-label"><span>Discord</span><strong>19,81 s</strong></div>
+              <div class="lp-track"><div class="lp-fill"></div><div class="lp-path"><span class="lp-racer"></span></div></div>
+            </div>
+            <div class="lp-race-foot">
+              <span class="lp-timer" aria-hidden="true">0,00 s</span>
+              <span class="lp-race-status" role="status" aria-live="polite">Os dois partem juntos.</span>
+              <button class="lp-replay button button-outline" type="button">Repetir corrida</button>
+            </div>
+          </div>
+          </div>
+        </article>
+        <article class="pane third"><h3>Arquivos de 100 MB</h3><p>Cinco vezes o limite do Discord gratuito, que é de 20 MB. Sem assinatura.</p></article>
+        <article class="pane third"><h3>Servidores da turma</h3><p>Canais de texto e salas de voz organizados por categoria, com cargos e permissões.</p></article>
+        <article class="pane third"><h3>Código aberto</h3><p>Leia, sugira mudanças ou hospede no seu servidor. <a class="text-link" href="https://github.com/talismanbruno/lumesync" target="_blank" rel="noopener">Ver no GitHub</a></p></article>
+      </div>
+      <p class="fine">Abertura e memória: teste feito em um único PC, em outubro de 2026, com valores arredondados. O resultado pode mudar no seu computador.</p>
+    </section>
+
+    <section class="offer width" aria-labelledby="offer-title">
+      <div class="offer-glow" aria-hidden="true"></div>
+      <div><h2 id="offer-title"><em>Um Lume só. Tudo liberado.</em></h2><p class="offer-lead">O que você usa todo dia não fica atrás de assinatura.</p><p>GIF no avatar, tela em 1080p, efeitos de perfil e arquivos grandes. De graça.</p></div>
+      <a class="button button-ghost" href="https://lumesocial.online/app/register">Criar conta</a>
+    </section>
+
+    <section class="works" aria-labelledby="works-title">
+      <h2 id="works-title">Funciona onde você já está</h2>
+      <ul><li>Windows</li><li>macOS</li><li>Linux</li><li>Android</li><li>Navegador</li></ul>
+    </section>
+
+    <section class="words" data-words aria-label="Um dia no Lume">
+      <div class="words-stage">
+        <article><h2 class="poster">Converse</h2><p>Mande mensagem, GIF ou arquivo. O histórico fica lá, fácil de achar pela busca.</p></article>
+        <article><h2 class="poster">Ligue</h2><p>Entre na sala de voz e pronto. Quem chegar depois só precisa clicar.</p></article>
+        <article><h2 class="poster">Mostre</h2><p>Compartilhe a partida, o vídeo ou o trabalho, sem sair da conversa.</p></article>
+      </div>
+    </section>
+
+    <section id="downloads" class="download-section" aria-labelledby="download-title">
+      <h2 id="download-title" class="display">Só falta <em>você</em>.</h2>
+      <p class="lead">Baixe para o seu sistema ou <a class="text-link" href="https://lumesocial.online/app/register">use no navegador</a>.</p>
+      <div class="download-card">
+        <div class="download-options">
+          <a data-platform-download="windows" href="https://github.com/talismanbruno/lumesync/releases/download/v1.0.0-beta.27/Lume-1.0.0-beta.27-x64.exe"><strong>Windows</strong><small>Intel e AMD</small><span class="get">Baixar</span></a>
+          <a data-platform-download="mac" href="https://lumesocial.online/app/download/mac" target="_blank" rel="noopener"><strong>macOS</strong><small>Apple Silicon e Intel</small><span class="get">Baixar</span></a>
+          <a data-platform-download="linux" href="https://github.com/talismanbruno/lumesync/releases/tag/v1.0.0-beta.27" target="_blank" rel="noopener"><strong>Linux</strong><small>AppImage e .deb</small><span class="get">Baixar</span></a>
+          <a data-platform-download="android" href="https://github.com/talismanbruno/lumesync/releases/download/v1.0.0-beta.27/Lume-1.0.0-beta.27-android.apk"><strong>Android</strong><small>APK</small><span class="get">Baixar</span></a>
+        </div>
+        <p id="download-status" role="status" aria-live="polite"></p>
+        <p class="download-more"><span id="download-version">Versão 1.0.0-beta.27</span><a id="all-releases" class="text-link" href="https://github.com/talismanbruno/lumesync/releases" target="_blank" rel="noopener">Todas as versões</a></p>
+        <div class="installer-trust"><a class="hero-installer-report" data-current-installer-report hidden href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg><span><strong>Confira no VirusTotal</strong><small data-current-report-label></small></span></a><details class="installer-reports"><summary class="other-installer-reports">Análises dos instaladores <svg class="report-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="installer-reports-panel"><p>Análises públicas · versão 1.0.0-beta.25</p><div class="installer-reports-list"><a data-installer-report data-report-platform="windows" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x64.exe" data-report-sha256="a1530f93f4a49c3ae8170e7390b8768ce19be50d2adc60f75d16ce758af0f8de" href="https://www.virustotal.com/gui/file/a1530f93f4a49c3ae8170e7390b8768ce19be50d2adc60f75d16ce758af0f8de/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x64.exe"><span>Windows · x64</span><span>Ver análise</span></a><a data-installer-report data-report-platform="windows" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.exe" data-report-sha256="34671705ab7492e3a7721c5b849369e94b046adeb2afab0d28d3bdbd87b4ced7" href="https://www.virustotal.com/gui/file/34671705ab7492e3a7721c5b849369e94b046adeb2afab0d28d3bdbd87b4ced7/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.exe"><span>Windows · ARM64</span><span>Ver análise</span></a><a data-installer-report data-report-platform="android" data-report-arch="" data-report-filename="Lume-1.0.0-beta.25-android.apk" data-report-sha256="6413715dab3e2385b3cc78bce74a3215c5af2a979978bf68cecd6c4bec0f9ec6" href="https://www.virustotal.com/gui/file/6413715dab3e2385b3cc78bce74a3215c5af2a979978bf68cecd6c4bec0f9ec6/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-android.apk"><span>Android</span><span>Ver análise</span></a><a data-installer-report data-report-platform="mac" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.dmg" data-report-sha256="4ab9b0723ae11d17f6d85010338c47debc43728fcdaa7ad803ab839ca3af23fe" href="https://www.virustotal.com/gui/file/4ab9b0723ae11d17f6d85010338c47debc43728fcdaa7ad803ab839ca3af23fe/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.dmg"><span>macOS · Apple Silicon</span><span>Ver análise</span></a><a data-installer-report data-report-platform="mac" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x64.dmg" data-report-sha256="aceda010c6fe5963cd8f1a7aa2fbfd0dc3753a368a634aa15a7a28fa798a0236" href="https://www.virustotal.com/gui/file/aceda010c6fe5963cd8f1a7aa2fbfd0dc3753a368a634aa15a7a28fa798a0236/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x64.dmg"><span>macOS · Intel</span><span>Ver análise</span></a><a data-installer-report data-report-platform="linux" data-report-arch="x64" data-report-filename="Lume-1.0.0-beta.25-x86_64.AppImage" data-report-sha256="67c0a41ede6fd40e68582a16950ca6a632cb9084d48e08f4a277788fc7425efd" href="https://www.virustotal.com/gui/file/67c0a41ede6fd40e68582a16950ca6a632cb9084d48e08f4a277788fc7425efd/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-x86_64.AppImage"><span>Linux · x64</span><span>Ver análise</span></a><a data-installer-report data-report-platform="linux" data-report-arch="arm64" data-report-filename="Lume-1.0.0-beta.25-arm64.AppImage" data-report-sha256="7a401e458ed204c56db553920c421e3e72f6f02e00ae3c3f210fafaddba2a99a" href="https://www.virustotal.com/gui/file/7a401e458ed204c56db553920c421e3e72f6f02e00ae3c3f210fafaddba2a99a/detection" target="_blank" rel="noopener noreferrer" title="Análise de Lume-1.0.0-beta.25-arm64.AppImage"><span>Linux · ARM64</span><span>Ver análise</span></a></div><small>O resultado vale para o arquivo analisado e não é uma garantia absoluta de segurança.</small></div></details></div>
+      </div>
+    </section>
+
+    <div class="finale" aria-hidden="true"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <div><strong>O Lume</strong><a href="#produto">O aplicativo</a><a href="#recursos">Recursos</a><a href="#desempenho">Desempenho</a></div>
+      <div><strong>Baixar</strong><a href="#downloads">Windows</a><a href="#downloads">macOS</a><a href="#downloads">Linux</a><a href="#downloads">Android</a></div>
+      <div><strong>Conta</strong><a href="https://lumesocial.online/app/login">Entrar</a><a href="https://lumesocial.online/app/register">Criar conta</a></div>
+      <div><strong>Projeto</strong><a href="https://github.com/talismanbruno/lumesync" target="_blank" rel="noopener">Código no GitHub</a><a href="https://github.com/talismanbruno/lumesync/releases" target="_blank" rel="noopener">Versões</a></div>
+    </div>
+    <div class="footer-end"><img src="assets/lume-wordmark.png" width="252" height="82" alt="Lume"><span>© 2026 Lume</span></div>
+  </footer>
+
+  <aside class="promo" aria-label="Aviso">
+    <p>O Lume está em beta, de graça e com o código aberto. <a href="#downloads">Baixar agora <span aria-hidden="true">→</span></a></p>
+    <button type="button" data-promo-close aria-label="Fechar aviso"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </aside>
+
+  <dialog class="screenshot-dialog" aria-label="Tela ampliada do Lume">
+    <button class="round-control dialog-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <video muted playsinline loop controls></video>
+  </dialog>
+  <dialog id="mac-report-dialog" class="mac-download-dialog" aria-labelledby="mac-report-title"><button type="button" data-report-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2 id="mac-report-title">Qual é o seu Mac?</h2><p>Escolha o processador para conferir o instalador correto no VirusTotal.</p><div data-mac-report-options></div></dialog>
+  <dialog id="mac-download-dialog" class="mac-download-dialog" aria-labelledby="mac-download-title"><button type="button" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h2 id="mac-download-title">Qual é o seu Mac?</h2><p>Escolha o processador para baixar a versão certa.</p><button type="button" data-mac-architecture="arm64"><strong>Apple Silicon</strong><span>M1, M2, M3, M4 e posteriores</span></button><button type="button" data-mac-architecture="x64"><strong>Intel</strong><span>Mac com processador Intel</span></button><small>Vamos lembrar sua escolha neste navegador.</small></dialog>
 </body>
 </html>
